@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Overall Leave Report</title>
+</head>
+<body style="font-family:Arial;">
+
+    <h2>All Leave Requests</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>User</th>
+            <th>Reason</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Status</th>
+        </tr>
+
+        {% for leave in leaves %}
+        <tr>
+            <td>{{ leave.user.username }}</td>
+            <td>{{ leave.reason }}</td>
+            <td>{{ leave.from_date }}</td>
+            <td>{{ leave.to_date }}</td>
+            <td>{{ leave.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

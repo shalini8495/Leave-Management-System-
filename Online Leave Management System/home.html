@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leave Management System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #2c3e50;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            color: white;
+            margin: 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: white;
+            color: #4e73df;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hero button:hover {
+            background-color: #f8f9fc;
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 60px 20px;
+            text-align: center;
+            background-color: #f8f9fc;
+        }
+
+        .features h2 {
+            margin-bottom: 40px;
+        }
+
+        .feature-box {
+            display: inline-block;
+            width: 250px;
+            margin: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .feature-box img {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>Leave Management</h2>
+        <div>
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <h1>Employee Leave Management System</h1>
+        <p>Apply, Track and Manage Employee Leaves Easily & Efficiently</p>
+        <a href="{% url 'register' %}">
+            <button>Get Started</button>
+        </a>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <div class="features">
+        <h2>Our Features</h2>
+
+        <div class="feature-box">
+            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828817.png">
+            <h3>Apply Leave</h3>
+            <p>Employees can apply leave quickly with a simple form.</p>
+        </div>
+
+        <div class="feature-box">
+            <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png">
+            <h3>Track Status</h3>
+            <p>Track approval status in real-time from dashboard.</p>
+        </div>
+
+        <div class="feature-box">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+            <h3>Admin Control</h3>
+            <p>Admin can approve, reject and manage all requests.</p>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2026 Leave Management System | Developed for Project Submission
+    </div>
+
+</body>
+</html>

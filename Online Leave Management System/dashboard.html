@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Leave Management</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        .navbar {
+            background-color: #2c3e50;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .welcome {
+            padding: 30px 40px;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 30px;
+            padding: 20px 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0px 6px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4e73df;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .card button:hover {
+            background-color: #2e59d9;
+        }
+
+        .table-section {
+            padding: 20px 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4e73df;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .status-approved {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-rejected {
+            color: red;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .status-completed {
+            color: blue;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>Leave Management</h2>
+        <div>
+            <a href="{% url 'apply_leave' %}">Apply Leave</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </div>
+
+    <div class="welcome">
+        <h2>Welcome, {{ request.user.username }} 👋</h2>
+        <p>Manage your leaves and track status here.</p>
+    </div>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Apply for Leave</h3>
+            <p>Submit a new leave request.</p>
+            <a href="{% url 'apply_leave' %}">
+                <button>Apply Now</button>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Leave Status</h3>
+            <p>Pending: {{ pending }}</p>
+            <p>Approved: {{ approved }}</p>
+            <p>Rejected: {{ rejected }}</p>
+            <p>Completed: {{ completed }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Leaves</h3>
+            <h2>{{ total_leaves }}</h2>
+            <p>Total leave requests submitted.</p>
+        </div>
+
+    </div>
+
+    <div class="table-section">
+        <h3>Your Leave History</h3>
+
+        <table>
+            <tr>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Reason</th>
+                <th>Status</th>
+            </tr>
+
+            {% for leave in leaves %}
+            <tr>
+                <td>{{ leave.start_date }}</td>
+                <td>{{ leave.end_date }}</td>
+                <td>{{ leave.reason }}</td>
+                <td>
+                    {% if leave.dynamic_status == "Approved" %}
+                        <span class="status-approved">{{ leave.dynamic_status }}</span>
+                    {% elif leave.dynamic_status == "Rejected" %}
+                        <span class="status-rejected">{{ leave.dynamic_status }}</span>
+                    {% elif leave.dynamic_status == "Completed" %}
+                        <span class="status-completed">{{ leave.dynamic_status }}</span>
+                    {% else %}
+                        <span class="status-pending">{{ leave.dynamic_status }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No leaves applied yet</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</body>
+</html>
